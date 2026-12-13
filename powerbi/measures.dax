@@ -1,0 +1,51 @@
+// Measures extracted from the validated private report; create individually or via TMDL.
+
+'Total Requests' = SUM(Boston311[requests])
+
+'Closed Requests' = SUM(Boston311[closed_by_cutoff])
+
+'Missed Due Dates' = SUM(Boston311[sla_missed])
+
+'Historical Overdue' = SUM(Boston311[overdue_backlog])
+
+'Due Date Attainment' = DIVIDE(SUM(Boston311[sla_met]), SUM(Boston311[sla_eligible]))
+
+'Evaluable Requests' = SUM(Boston311[sla_eligible])
+
+'Closure Rate' = DIVIDE([Closed Requests], [Total Requests])
+
+'30 Day Closure Rate' = DIVIDE(SUM(Boston311[closed_30d]), SUM(Boston311[mature_30d]))
+
+'Aged Unclosed 30 Days' = SUM(Boston311[aged_backlog_30d])
+
+'Missed Target Share' = DIVIDE([Missed Due Dates], [Evaluable Requests])
+
+'Service Priority Misses' = IF(ISINSCOPE(Boston311[service_type]), IF(RANKX(ALLSELECTED(Boston311[service_type]), [Missed Due Dates], , DESC, DENSE) <= 10, [Missed Due Dates]), [Missed Due Dates])
+
+'2024 Actual Requests' = VAR M = SELECTEDVALUE(Boston311[month_start]) RETURN IF(NOT ISBLANK(M) && YEAR(M) = 2024, [Total Requests])
+
+'2023 Same Month Benchmark' = VAR M = SELECTEDVALUE(Boston311[month_start]) RETURN IF(NOT ISBLANK(M) && YEAR(M) = 2024, CALCULATE([Total Requests], REMOVEFILTERS(Boston311[month_start]), Boston311[month_start] = EDATE(M, -12)))
+
+'2023 Mean Benchmark' = VAR M = SELECTEDVALUE(Boston311[month_start]) RETURN IF(NOT ISBLANK(M) && YEAR(M) = 2024, DIVIDE(CALCULATE([Total Requests], FILTER(ALL(Boston311[month_start]), YEAR(Boston311[month_start]) = 2023)), 12))
+
+'Seasonal MAE' = AVERAGEX(FILTER(ALL(Boston311[month_start]), YEAR(Boston311[month_start]) = 2024), ABS([2024 Actual Requests] - [2023 Same Month Benchmark]))
+
+'Mean Baseline MAE' = AVERAGEX(FILTER(ALL(Boston311[month_start]), YEAR(Boston311[month_start]) = 2024), ABS([2024 Actual Requests] - [2023 Mean Benchmark]))
+
+'MAE Reduction' = 1 - DIVIDE([Seasonal MAE], [Mean Baseline MAE])
+
+'Total Requests Display' = IF(ISBLANK([Total Requests]), BLANK(), FORMAT([Total Requests], "#,0", "en-US"))
+
+'Closed Requests Display' = IF(ISBLANK([Closed Requests]), BLANK(), FORMAT([Closed Requests], "#,0", "en-US"))
+
+'Missed Due Dates Display' = IF(ISBLANK([Missed Due Dates]), BLANK(), FORMAT([Missed Due Dates], "#,0", "en-US"))
+
+'Historical Overdue Display' = IF(ISBLANK([Historical Overdue]), BLANK(), FORMAT([Historical Overdue], "#,0", "en-US"))
+
+'Evaluable Requests Display' = IF(ISBLANK([Evaluable Requests]), BLANK(), FORMAT([Evaluable Requests], "#,0", "en-US"))
+
+'Aged Unclosed 30 Days Display' = IF(ISBLANK([Aged Unclosed 30 Days]), BLANK(), FORMAT([Aged Unclosed 30 Days], "#,0", "en-US"))
+
+'Seasonal MAE Display' = IF(ISBLANK([Seasonal MAE]), BLANK(), FORMAT([Seasonal MAE], "#,0", "en-US"))
+
+'Mean Baseline MAE Display' = IF(ISBLANK([Mean Baseline MAE]), BLANK(), FORMAT([Mean Baseline MAE], "#,0", "en-US"))

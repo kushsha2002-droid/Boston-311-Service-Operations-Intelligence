@@ -1,0 +1,1 @@
+Native four-page report verified in Power BI Desktop. The complete report and its input are private; screenshot evidence is in `../screenshots/`. `measures.dax` documents the core calculations. The public HTML demo is separate from the Power BI model.

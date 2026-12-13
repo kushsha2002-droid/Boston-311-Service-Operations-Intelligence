@@ -1,0 +1,14 @@
+data/
+outputs/
+**/target/
+**/logs/
+**/.pbi/
+*.pbix
+*.p8
+*.pem
+*.key
+profiles.yml
+.env*
+__pycache__/
+.pytest_cache/
+.venv/
