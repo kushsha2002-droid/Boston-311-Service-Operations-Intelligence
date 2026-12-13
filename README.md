@@ -1,5 +1,7 @@
 # Boston 311 | Service Operations & Performance Intelligence
 
+[![Portfolio tests](https://github.com/kushsha2002-droid/Boston-311-Service-Operations-Intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kushsha2002-droid/Boston-311-Service-Operations-Intelligence/actions/workflows/ci.yml)
+
 Independent analytics portfolio project using 614,547 real City of Boston service requests opened in 2023–2024. Built to identify service delivery bottlenecks and prioritize an evidence-based operational review.
 
 [Live interactive dashboard](https://kushsha2002-droid.github.io/Boston-311-Service-Operations-Intelligence/) · [Offline HTML demo](index.html) · [Executive decision brief](docs/executive_recommendations.md) · [Public aggregate data](public_data/) · [Snowflake mart reconciliation](docs/snowflake_mart_reconciliation.csv)
@@ -38,28 +40,38 @@ Databricks and Snowflake are parallel implementations using the same normalized 
 
 ## Verified implementation
 
-- GitHub Actions: portfolio test workflow completed successfully; GitHub Pages deployment completed successfully.
-
 - Python: 614,547 unique requests, eight audit checks; source hashes in [audit](docs/source_audit.json).
-- Databricks: eight Delta tables, native AI/BI dashboard, reconciled KPI totals; dashboard published to authorized workspace viewers only.
+- Databricks: eight Delta tables, an AI/BI dashboard and reconciled KPI totals. [Notebook and selected execution results](databricks/Boston_311_Lakehouse.ipynb).
 - Snowflake: 614,547 rows loaded, zero ingestion errors. dbt Core executed four table models and six tests, PASS=10 WARN=0 ERROR=0 SKIP=0. Three marts reconcile.
-- Power BI: four native pages, 36 visuals, DAX KPI reconciliation and user-confirmed filter interaction. Private PBIP and detailed aggregate input intentionally excluded. [Service delivery](screenshots/powerbi-service-delivery.png) · [Neighborhood](screenshots/powerbi-neighborhood.png) · [Forecasting](screenshots/powerbi-forecasting.png).
-- Public demo: self-contained HTML, selected one-dimensional aggregate summaries, and monthly demand / historical holdout. GitHub Pages deployment completed successfully; native browser rendering confirmed by the project author.
+- Power BI: four interactive report pages, 36 visuals and DAX measures reconciled against warehouse totals. Private PBIP and detailed aggregate input intentionally excluded. [Service delivery](screenshots/powerbi-service-delivery.png) · [Neighborhood](screenshots/powerbi-neighborhood.png) · [Forecasting](screenshots/powerbi-forecasting.png).
+- Public demo: interactive HTML dashboard on GitHub Pages, with monthly demand, selected aggregate rankings and historical forecast comparisons.
 
 ![dbt lineage](screenshots/dbt-lineage.png)
 ![dbt build output](screenshots/dbt-build.png)
 
 ## Reproduce locally
 
+Create a Python virtual environment:
+
 ```bash
 python -m venv .venv
-pip install -r requirements.txt
+```
+
+Activate it using the command for your operating system:
+
+- Windows PowerShell: `.\.venv\Scripts\Activate.ps1`
+- macOS/Linux: `source .venv/bin/activate`
+
+Install dependencies, run tests and rebuild the analytical dataset:
+
+```bash
+python -m pip install -r requirements.txt
 python -m pytest -q
 python src/download.py
 python src/pipeline.py data/raw/311_2023.csv data/raw/311_2024.csv --out outputs
 ```
 
-Activate the virtual environment before installing dependencies. The pipeline writes detailed outputs under ignored `outputs/`; keep them private. To run the Databricks notebook or dbt project, provision an isolated workspace/schema, upload the normalized case projection to a private stage/volume, and configure your own authorized credentials. The Snowflake load script and dbt models are in `dbt/`; use `dbt build --project-dir dbt --profiles-dir <your-local-profile-directory>` after setting `BOSTON311_DATABASE` and `BOSTON311_SOURCE_SCHEMA`. Never commit credentials or case-level data.
+The pipeline writes local results to the ignored `outputs/` directory. For warehouse deployment, see the [Databricks notebook](databricks/Boston_311_Lakehouse.ipynb) and [Snowflake/dbt setup](dbt/README.md). Cloud execution requires a writable workspace, private staging and authorized credentials. Keep detailed data and credentials out of version control.
 
 ## Scope and limitations
 

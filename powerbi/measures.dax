@@ -1,4 +1,4 @@
-// Measures extracted from the validated private report; create individually or via TMDL.
+// Core DAX measures for service operations and performance analysis.
 
 'Total Requests' = SUM(Boston311[requests])
 

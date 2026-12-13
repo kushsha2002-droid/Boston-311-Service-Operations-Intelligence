@@ -1,4 +1,5 @@
--- Run with authorized setup role. Upload compressed projection to the private stage first.
+-- Warehouse initialization and staged data ingestion.
+-- Prerequisites: authorized setup role and the compressed projection in PRIVATE_INPUT before COPY INTO.
 USE WAREHOUSE COMPUTE_WH;
 CREATE DATABASE IF NOT EXISTS BOSTON_311_ANALYTICS;
 CREATE SCHEMA IF NOT EXISTS BOSTON_311_ANALYTICS.RAW;
