@@ -41,7 +41,7 @@ Databricks and Snowflake are parallel implementations using the same normalized 
 ## Verified implementation
 
 - Python: 614,547 unique requests, eight audit checks; source hashes in [audit](docs/source_audit.json).
-- Databricks: eight Delta tables, an AI/BI dashboard and reconciled KPI totals. [Notebook and selected execution results](databricks/Boston_311_Lakehouse.ipynb).
+- Databricks: eight Delta tables, an AI/BI dashboard and reconciled KPI totals. [Notebook with saved validation and selected query outputs](databricks/Boston_311_Lakehouse.ipynb).
 - Snowflake: 614,547 rows loaded, zero ingestion errors. dbt Core executed four table models and six tests, PASS=10 WARN=0 ERROR=0 SKIP=0. Three marts reconcile.
 - Power BI: four interactive report pages, 36 visuals and DAX measures reconciled against warehouse totals. Private PBIP and detailed aggregate input intentionally excluded. [Service delivery](screenshots/powerbi-service-delivery.png) · [Neighborhood](screenshots/powerbi-neighborhood.png) · [Forecasting](screenshots/powerbi-forecasting.png).
 - Public demo: interactive HTML dashboard on GitHub Pages, with monthly demand, selected aggregate rankings and historical forecast comparisons.
@@ -79,4 +79,4 @@ Source: [Analyze Boston — 311 Service Requests](https://data.boston.gov/datase
 
 ## Public release policy
 
-Only citywide monthly totals and selected high-volume single-dimension rankings are released; counts from 1 to 9 in the released numeric summary fields are suppressed. No case IDs, addresses, exact locations, free text, full department-month/service cross-tabs, private Power BI dataset, or credentials are included. This is a conservative release design, not a formal anonymization guarantee. The executive screenshot is cropped to avoid low-volume department labels. Private report details and full interactivity remain local.
+Only citywide monthly totals and selected high-volume single-dimension rankings are released; counts from 1 to 9 in the released numeric summary fields are suppressed. No case IDs, addresses, exact locations, free text, full department-month/service cross-tabs, private Power BI dataset, or credentials are included. This is a conservative release design, not a formal anonymization guarantee. The executive screenshot is cropped to avoid low-volume department labels. Private report details and full interactivity remain local. Databricks notebook outputs are limited to aggregate validation messages and selected high-volume results; the private volume path, workspace metadata and remaining query rows are omitted.
